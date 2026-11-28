@@ -22,6 +22,7 @@ spec:
   values:
     config:
       repo: github://maverickd650-labs/home-operations
+      clusterPath: kubernetes/flux/cluster
       statusChecks: true
       prComments: true
     secret:
