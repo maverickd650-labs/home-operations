@@ -34,6 +34,8 @@ spec:
           namespace: network
       hostnames:
         - "{{ .Release.Name }}.${SECRET_DOMAIN}"
+    persistence:
+      enabled: true
     monitoring:
       serviceMonitor:
         enabled: true
