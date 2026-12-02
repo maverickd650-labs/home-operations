@@ -25,6 +25,15 @@ spec:
       clusterPath: kubernetes/flux/cluster
       statusChecks: true
       prComments: true
+      prCommentTemplate: |
+        {{ .Summary }}
+        {{ range .Diff.Resources }}
+        <details><summary>{{ md .Title }}</summary>
+        <pre>
+        {{ range .Unified }}{{ if not .Folded }}{{ if eq .Kind "add" }}+{{ else if eq .Kind "del" }}-{{ else }} {{ end }}{{ .HTML }}
+        {{ end }}{{ end }}</pre>
+        </details>
+        {{ end }}
     secret:
       existingSecret: konflate-secret
     httpRoute:
