@@ -27,6 +27,13 @@ spec:
               value: ${image_root}/share/gdal
             - name: PROJ_DATA
               value: ${image_root}/share/proj
+        - name: vchord
+          image:
+            reference: ghcr.io/home-operations/vchord:1.5.0@sha256:97b4a1aa15b65c29fa97e84b4270cb235e7bd39e80d4a4b2e91d9fa17997566d
+          extension_control_path:
+            - usr/share/postgresql/19
+          dynamic_library_path:
+            - usr/lib/postgresql/19/lib
     - major: 18
       image: ghcr.io/cloudnative-pg/postgresql:18.7-minimal-trixie@sha256:84dec7a9ef8f378ce785742f66dd5659ebcae8674c062298e74d8d3672dfebab
       extensions:
@@ -43,3 +50,10 @@ spec:
               value: ${image_root}/share/gdal
             - name: PROJ_DATA
               value: ${image_root}/share/proj
+        - name: vchord
+          image:
+            reference: ghcr.io/home-operations/vchord:1.5.0@sha256:97b4a1aa15b65c29fa97e84b4270cb235e7bd39e80d4a4b2e91d9fa17997566d
+          extension_control_path:
+            - usr/share/postgresql/18
+          dynamic_library_path:
+            - usr/lib/postgresql/18/lib
