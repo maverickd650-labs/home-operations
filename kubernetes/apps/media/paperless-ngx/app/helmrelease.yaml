@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: paperless-ngx
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: paperless-ngx
+    spec:
+      url: oci://oci.trueforge.org/truecharts/paperless-ngx
+      ref:
+        tag: 19.5.0
   interval: 1h
   timeout: 20m
   maxHistory: 3
@@ -15,6 +18,11 @@ spec:
     cleanupOnFail: true
   uninstall:
     keepHistory: false
+  valuesFrom:
+    - kind: Secret
+      name: paperless-secret
+      valuesKey: PAPERLESS_SECRET_KEY
+      targetPath: paperless.secretKey
   values:
     global:
       stopAll: false
@@ -67,17 +75,19 @@ spec:
                 PAPERLESS_ENABLE_HTTP_REMOTE_USER: true
                 PAPERLESS_ALLOWED_HOSTS: "paperless-ngx.media.svc.cluster.local"
                 PAPERLESS_CONSUMER_POLLING_INTERVAL: 300
-    cnpg:
-      main:
-        mode: recovery
-        cluster:
-          singleNode: true
-        backups:
-          enabled: true
-          credentials: s3
-        recovery:
-          method: object_store
-          credentials: s3
+    dependencies:
+      postgresql:
+        operator:
+          pgVersion: 16
+          mode: recovery
+          cluster:
+            singleNode: true
+          backups:
+            enabled: true
+            credentials: s3
+          recovery:
+            method: object_store
+            credentials: s3
     resources:
       limits:
         cpu: 5000m
