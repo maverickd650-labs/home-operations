@@ -1,0 +1,24 @@
+---
+# Talos Image Factory schematic, read by topf via `schematicId: "@schematic.yaml"`.
+# topf computes the ID locally; run with --submit-to-factory after changing it.
+customization:
+  extraKernelArgs:
+    - i915.enable_guc=3
+    - init_on_alloc=0
+    - init_on_free=0
+    - intel_iommu=on
+    - iommu=pt
+    - mitigations=off
+    - net.ifnames=0
+    - security=none
+    - -selinux
+    - sysctl.kernel.kexec_load_disabled=1
+    - talos.auditd.disabled=1
+  systemExtensions:
+    officialExtensions:
+      - siderolabs/gvisor
+      - siderolabs/i915
+      - siderolabs/intel-ucode
+      - siderolabs/iscsi-tools
+      - siderolabs/mei
+      - siderolabs/util-linux-tools
