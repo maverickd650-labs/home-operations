@@ -13,6 +13,8 @@
 # Kubernetes
 kubeconfig
 talosconfig
+kubeconfig.*
+talosconfig.*
 # Misc.
 .private/
 .task/

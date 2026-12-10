@@ -1,4 +1,5 @@
-min_version = "2026.7.0"
+min_version = "2026.12.0"
+monorepo_root = true
 
 [env]
 KUBECONFIG = "{{config_root}}/kubeconfig"
@@ -16,21 +17,38 @@ gum = "2.0.2"
 helm = "4.3.3"
 helmfile = "1.8.7"
 jq = "1.8.2"
-just = "1.59.0"
 kubeconform = "0.8.0"
 kubectl = "1.37.4"
 kustomize = "5.8.3"
 lefthook = "2.3.2"
 "github:oxc-project/oxc" = { version = "0.82.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 sops = "3.13.3"
-task = "3.55.0"
+shellcheck = "0.12.0"
 talosctl = "1.14.8"
 "github:postfinance/topf" = "v0.6.2"
 yq = "4.54.3"
 zizmor = "1.33.1"
 
+[tasks.log]
+hide = true
+run = "gum log -t rfc3339 -s -l"
+
+[task_config]
+cascade = true
+shell = "bash -euo pipefail -c"
+
+[monorepo]
+# A glob skips directories without a mise.toml: bootstrap/, kubernetes/ and
+# talos/ only exist once rendered, and template/ is archived by tidy. Any other
+# top-level directory with a mise.toml becomes a project too.
+config_roots = ["*"]
+# No project declares tools, so .mise/mise.lock is the only lockfile; this
+# keeps it there once mise 2027.6.0 defaults to a lockfile at the root.
+lockfile = false
+
 [settings]
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "macos-x64"]
+task.quiet = true
 
 [hooks]
 postinstall = "lefthook install"
