@@ -17,6 +17,10 @@ spec:
   uninstall:
     keepHistory: false
   values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
     controllers:
       main:
         replicas: 1
@@ -68,3 +72,10 @@ spec:
         existingClaim: pocket-id-config
         globalMounts:
           - path: /app/data
+      tmpfs:
+        type: emptyDir
+        advancedMounts:
+          main:
+            app:
+              - path: /app/cache
+                subPath: cache
