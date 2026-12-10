@@ -33,7 +33,7 @@ spec:
               repository: ghcr.io/pocket-id/pocket-id
               tag: v3.0.0@sha256:1245337d448f53626d7dad60babd8971360ffc1feef7950a49664b6ba69d7002
             env:
-              DB_CONNECTION_STRING: file:/app/data/pocket-id.db?_journal_mode=WAL&_busy_timeout=2500&_txlock=immediate
+              DB_CONNECTION_STRING: /app/data
               APP_URL: https://pocket.${SECRET_DOMAIN}
               TRUST_PROXY: "true"
               UPLOAD_PATH: /app/data/uploads
