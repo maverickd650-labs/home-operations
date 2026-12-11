@@ -10,7 +10,7 @@ spec:
     spec:
       url: oci://oci.trueforge.org/truecharts/paperless-ngx
       ref:
-        tag: 19.5.0
+        tag: 19.6.0
   interval: 1h
   timeout: 20m
   maxHistory: 3
