@@ -256,7 +256,7 @@ checksum = "sha256:5507653dc84c6df03802241446486777b421737ea15cf16f5bc59db8b3124
 url = "https://get.helm.sh/helm-v4.3.3-darwin-amd64.tar.gz"
 
 [[tools.helmfile]]
-version = "1.8.7"
+version = "1.9.0"
 backend = "packslip:github.com/helmfile/helmfile"
 specifiers = ["1.8.7"]
 
