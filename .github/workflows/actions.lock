@@ -19,7 +19,7 @@ workflows:
         - 'home-operations/flate@v0.8.2'
     '.github/workflows/push-artifact.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'controlplaneio-fluxcd/distribution@v2.10.1'
+        - 'controlplaneio-fluxcd/distribution@v2.10.2'
         - 'docker/login-action@v4.8.0'
         - 'sigstore/cosign-installer@v4.1.4'
     '.github/workflows/tag.yaml':
@@ -56,9 +56,9 @@ dependencies:
         commit: 'sha1-147be9638332cf68fd60714a610509d7a9360d60'
         owner_id: 180648885
         repo_id: 949385608
-    'controlplaneio-fluxcd/distribution@v2.10.1':
-        ref: 'v2.10.1'
-        commit: 'sha1-e461d9057853ad0d86eccca8fcab4799fa0b30b7'
+    'controlplaneio-fluxcd/distribution@v2.10.2':
+        ref: 'v2.10.2'
+        commit: 'sha1-aa5cc5ee5b5ef98bf16636b8d01183da7a6f9c8a'
         owner_id: 158298505
         repo_id: 751445267
     'docker/login-action@v4.8.0':

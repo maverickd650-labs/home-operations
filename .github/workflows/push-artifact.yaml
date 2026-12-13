@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install flux
-        uses: controlplaneio-fluxcd/distribution/actions/setup@v2.10.1
+        uses: controlplaneio-fluxcd/distribution/actions/setup@v2.10.2
       - name: Install cosign
         uses: sigstore/cosign-installer@v4.1.4
       - name: Login to GitHub Container Registry
@@ -47,7 +47,7 @@ jobs:
         env:
           REF_NAME: ${{ github.ref_name }}
       - name: Push artifact
-        uses: controlplaneio-fluxcd/distribution/actions/push@v2.10.1
+        uses: controlplaneio-fluxcd/distribution/actions/push@v2.10.2
         id: push
         with:
           repository: ghcr.io/${{ github.repository }}
