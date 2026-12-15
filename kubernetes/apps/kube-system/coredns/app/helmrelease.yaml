@@ -45,6 +45,8 @@ spec:
           - name: forward
             parameters: ${SECRET_DOMAIN}. dns://192.168.1.1
           - name: forward
+            parameters: maverickd650.dev. dns://192.168.1.1
+          - name: forward
             parameters: . /etc/resolv.conf
           - name: cache
             configBlock: |-
