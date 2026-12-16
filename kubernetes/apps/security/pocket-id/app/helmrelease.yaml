@@ -48,7 +48,7 @@ spec:
         refreshInterval: 6h
         secretStoreRef:
           kind: ClusterSecretStore
-          name: infisical
+          name: infisical-self
         target:
           name: pocket-id
         data:
