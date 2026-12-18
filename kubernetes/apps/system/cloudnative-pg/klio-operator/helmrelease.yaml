@@ -8,7 +8,7 @@ spec:
   chart:
     kind: OCIRepository
     spec:
-      url: oci://ghcr.io/cloudnative-pg/charts/klio-operator-operator-chart
+      url: oci://ghcr.io/cloudnative-pg/klio-operator-chart
       ref:
         tag: 0.1.2
       verify:
