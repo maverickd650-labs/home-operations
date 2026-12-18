@@ -10,6 +10,6 @@ spec:
     spec:
       url: oci://helm.oci.cloudsmith.io/infisical/helm-charts/infisical-pki-issuer
       ref:
-        tag: v1.1.0
+        tag: 1.1.0
   interval: 1h
   values: {}
