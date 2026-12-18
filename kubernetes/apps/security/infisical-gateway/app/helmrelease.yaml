@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: infisical-gateway
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://helm.oci.cloudsmith.io/infisical/helm-charts/infisical-gateway
+      ref:
+        tag: 1.6.1
+  interval: 1h
+  values:
+    gateway:
+      name: "homelab-cluster"
+      domain: "https://infisical.maverickd650.dev"
+      enrollment:
+        method: "kubernetes"
+        kubernetes:
+          gatewayId: "bb47d2b2-471e-4a38-bf65-e929ee125ac2"
+      listenAddress: "infisical-gateway.security.svc.cluster.local:8443"
