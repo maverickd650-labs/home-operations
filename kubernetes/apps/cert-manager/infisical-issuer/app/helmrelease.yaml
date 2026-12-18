@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cert-manager
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://helm.oci.cloudsmith.io/infisical/helm-charts/infisical-pki-issuer
+      ref:
+        tag: v1.1.0
+  interval: 1h
+  values: {}
