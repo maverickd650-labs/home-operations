@@ -6,14 +6,13 @@ spec:
   url: https://infisical.maverickd650.dev
   application: klio-mtls
   profile: klio-server
-  auth:
-    kubernetes:
-      secretRef:
+  authentication:
+    kubernetesAuth:
+      identityIdRef:
         name: infisical-service
         namespace: cert-manager
       serviceAccountRef:
         name: infisical-issuer
-        namespace: cert-manager
 ---
 apiVersion: infisical-issuer.infisical.com/v1alpha1
 kind: ClusterIssuer
@@ -23,11 +22,10 @@ spec:
   url: https://infisical.maverickd650.dev
   application: klio-mtls
   profile: klio-client
-  auth:
-    kubernetes:
-      secretRef:
+  authentication:
+    kubernetesAuth:
+      identityIdRef:
         name: infisical-service
         namespace: cert-manager
       serviceAccountRef:
         name: infisical-issuer
-        namespace: cert-manager
