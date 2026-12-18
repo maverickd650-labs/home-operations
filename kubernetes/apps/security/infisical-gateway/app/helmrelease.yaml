@@ -20,4 +20,4 @@ spec:
         method: "kubernetes"
         kubernetes:
           gatewayId: "bb47d2b2-471e-4a38-bf65-e929ee125ac2"
-      listenAddress: "infisical-gateway.security.svc.cluster.local:8443"
+      listenAddress: "192.168.20.60:8443"
