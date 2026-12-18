@@ -7,4 +7,3 @@ resources:
   - ./helmrelease.yaml
   - ./prometheusrule.yaml
   - ./secret.sops.yaml
-  - ./selfsigned.yaml
