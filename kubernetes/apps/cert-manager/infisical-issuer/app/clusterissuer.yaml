@@ -7,12 +7,15 @@ spec:
   application: klio-mtls
   profile: klio-server
   authentication:
-    kubernetesAuth:
+    method: kubernetes
+    kubernetes:
       identityIdRef:
         name: infisical-service
         namespace: cert-manager
+        key: idenityId
       serviceAccountRef:
         name: infisical-issuer
+        namespace: cert-manager
 ---
 apiVersion: infisical-issuer.infisical.com/v1alpha1
 kind: ClusterIssuer
@@ -23,9 +26,11 @@ spec:
   application: klio-mtls
   profile: klio-client
   authentication:
-    kubernetesAuth:
+    kubernetes:
       identityIdRef:
         name: infisical-service
         namespace: cert-manager
+        key: identityId
       serviceAccountRef:
         name: infisical-issuer
+        namespace: cert-manager
