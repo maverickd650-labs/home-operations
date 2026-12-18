@@ -1,0 +1,46 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: klio-server-tls
+  namespace: system
+spec:
+  secretName: klio-server-tls
+  commonName: klio-server
+  dnsNames:
+    - klio-server
+    - klio-server.system
+    - klio-server.system.svc
+    - klio-server.system.svc.cluster.local
+  duration: 2160h # 90d
+  renewBefore: 360h # 15d
+  isCA: false
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  usages:
+    - server auth
+  issuerRef:
+    name: infisical-klio-server
+    kind: ClusterIssuer
+    group: infisical-issuer.infisical.com
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: klio-backup-klio-user
+  namespace: system
+spec:
+  secretName: klio-backup-klio-user
+  commonName: klio@klio-backup
+  duration: 2160h
+  renewBefore: 360h
+  isCA: false
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  usages:
+    - client auth
+  issuerRef:
+    name: infisical-klio-client
+    kind: ClusterIssuer
+    group: infisical-issuer.infisical.com
