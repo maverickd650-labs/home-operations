@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gtsteffaniak/filebrowser
-              tag: 2.1.1-stable@sha256:a22cdef870bb43ff11b8efef2d27e00cc8e077c12397a9d4fe121ef3c177307d
+              tag: 2.1.1-stable@sha256:a4b5a66f29307f288f38e418a0bf0ed0bd28b47f0993131339d84de07550022b
             env:
               FILEBROWSER_CONFIG: /config/config.yaml
             envFrom:
