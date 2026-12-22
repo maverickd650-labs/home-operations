@@ -9,8 +9,7 @@ spec:
   path: ./kubernetes/apps/security/infisical-gateway/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: infisical-gateway
   targetNamespace: security
   wait: true
