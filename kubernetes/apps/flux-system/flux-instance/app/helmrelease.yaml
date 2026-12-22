@@ -20,6 +20,7 @@ spec:
         - kustomize-controller
         - helm-controller
         - notification-controller
+        - source-watcher
       sync:
         kind: OCIRepository
         url: "oci://ghcr.io/maverickd650-labs/home-operations"
