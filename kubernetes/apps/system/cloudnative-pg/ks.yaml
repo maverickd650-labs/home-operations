@@ -18,9 +18,8 @@ spec:
       name: *app
       namespace: *namespace
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   targetNamespace: *namespace
   timeout: 5m
 ---
@@ -38,9 +37,8 @@ spec:
   path: ./kubernetes/apps/system/cloudnative-pg/plugin-barman-cloud
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   targetNamespace: *namespace
   wait: true
   timeout: 5m
@@ -62,9 +60,8 @@ spec:
   path: ./kubernetes/apps/system/cloudnative-pg/klio-operator
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cloudnative-pg
   targetNamespace: *namespace
   wait: true
   timeout: 5m

@@ -16,9 +16,8 @@ spec:
         kind: Secret
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: victoria-logs
   targetNamespace: observability
   wait: false
 ---
@@ -34,8 +33,7 @@ spec:
   path: ./kubernetes/apps/observability/victoria-logs/collector
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: victoria-logs
   targetNamespace: observability
   wait: false

@@ -13,9 +13,8 @@ spec:
         kind: Secret
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tuppr
   targetNamespace: system
   wait: true
 ---
@@ -31,8 +30,7 @@ spec:
   path: ./kubernetes/apps/system/tuppr/upgrades
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tuppr
   targetNamespace: system
   wait: false

@@ -16,9 +16,8 @@ spec:
         kind: Secret
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: linkwarden
   targetNamespace: default
   wait: true
 ---
@@ -39,8 +38,7 @@ spec:
         kind: Secret
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: linkwarden
   targetNamespace: default
   wait: false
