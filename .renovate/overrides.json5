@@ -1,19 +1,37 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "packageRules": [
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  packageRules: [
     {
-      "description": "Keep CloudNativePG individual images on the correct minimal-trixie series",
-      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
-      "separateMajorMinor": true,
-      "major": {
-        "enabled": false
-      }
+      description: "Keep CloudNativePG individual images on the correct minimal-trixie series",
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      separateMajorMinor: true,
+      major: {
+        enabled: false,
+      },
     },
     {
-      "description": "Block Rancher shell 7.x",
-      "matchPackageNames": ["docker.io/rancher/shell"],
-      "matchDatasources": ["docker"],
-      "allowedVersions": "<7.0.0"
-    }
-  ]
+      description: "Block Rancher shell 7.x",
+      matchPackageNames: ["docker.io/rancher/shell"],
+      matchDatasources: ["docker"],
+      allowedVersions: "<7.0.0",
+    },
+    {
+      description: "Cloudsmith OCI does not support tag listing; use the classic Helm index",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["helm.oci.cloudsmith.io/infisical/helm-charts/infisical-pki-issuer"],
+      overrideDatasource: "helm",
+      overridePackageName: "infisical-pki-issuer",
+      registryUrls: ["https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/"],
+      versioning: "helm",
+    },
+    {
+      description: "Cloudsmith OCI does not support tag listing; use the classic Helm index",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["helm.oci.cloudsmith.io/infisical/helm-charts/infisical-gateway"],
+      overrideDatasource: "helm",
+      overridePackageName: "infisical-gateway",
+      registryUrls: ["https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/"],
+      versioning: "helm",
+    },
+  ],
 }
