@@ -1,5 +1,16 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customDatasources: {
+    // The helm datasource also returns the chart archive digest, which Renovate would
+    // write to the OCIRepository ref. Flux needs the OCI manifest digest, so return versions only.
+    "infisical-charts": {
+      defaultRegistryUrlTemplate: "https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/index.yaml",
+      format: "yaml",
+      transformTemplates: [
+        '{ "releases": [$lookup(entries, "{{{packageName}}}").{ "version": version, "releaseTimestamp": created }] }',
+      ],
+    },
+  },
   packageRules: [
     {
       description: "Keep CloudNativePG individual images on the correct minimal-trixie series",
@@ -19,18 +30,16 @@
       description: "Cloudsmith OCI does not support tag listing; use the classic Helm index",
       matchDatasources: ["docker"],
       matchPackageNames: ["helm.oci.cloudsmith.io/infisical/helm-charts/infisical-pki-issuer"],
-      overrideDatasource: "helm",
+      overrideDatasource: "custom.infisical-charts",
       overridePackageName: "infisical-pki-issuer",
-      registryUrls: ["https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/"],
       versioning: "helm",
     },
     {
       description: "Cloudsmith OCI does not support tag listing; use the classic Helm index",
       matchDatasources: ["docker"],
       matchPackageNames: ["helm.oci.cloudsmith.io/infisical/helm-charts/infisical-gateway"],
-      overrideDatasource: "helm",
+      overrideDatasource: "custom.infisical-charts",
       overridePackageName: "infisical-gateway",
-      registryUrls: ["https://dl.cloudsmith.io/public/infisical/helm-charts/helm/charts/"],
       versioning: "helm",
     },
   ],
