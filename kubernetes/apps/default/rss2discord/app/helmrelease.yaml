@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/maverickd650-labs/charts/rss2discord-operator
       ref:
-        tag: 0.19.2
+        tag: 0.20.0
       verify:
         provider: cosign
         matchOIDCIdentity:
