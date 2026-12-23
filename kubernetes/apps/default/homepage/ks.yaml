@@ -14,14 +14,10 @@ spec:
     substituteFrom:
       - name: cluster-secrets
         kind: Secret
-  dependsOn:
-    - name: homepage-config
-      namespace: default
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: homepage
   targetNamespace: default
   wait: true
 ---
