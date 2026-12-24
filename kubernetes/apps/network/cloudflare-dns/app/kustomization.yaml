@@ -5,5 +5,4 @@ resources:
   - ./grafanadashboard.yaml
   - ./secret.sops.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./prometheusrule.yaml

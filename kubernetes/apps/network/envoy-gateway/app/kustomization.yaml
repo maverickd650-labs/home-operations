@@ -6,7 +6,6 @@ resources:
   - ./envoy.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./podmonitor.yaml
   - ./resources/garage-web.yaml
   - ./resources/garage.yaml
