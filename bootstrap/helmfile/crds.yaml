@@ -29,7 +29,7 @@ releases:
     chart: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
     version: 29.0.0
 
-  - name: grafana-operator
+  - name: grafana
     namespace: observability
     inherit:
       - template: default

@@ -48,7 +48,7 @@ releases:
     needs: ["flux-system/flux-operator"]
 
   - name: external-secrets
-    namespace: external-secrets
+    namespace: security
     inherit:
       - template: default
     needs: ["cert-manager/cert-manager"]
