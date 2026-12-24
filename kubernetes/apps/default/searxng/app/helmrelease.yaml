@@ -37,7 +37,7 @@ spec:
               SEARXNG_BASE_URL: &url https://search.${SECRET_DOMAIN}
               SEARXNG_URL: *url
               SEARXNG_PORT: &port 8080
-              SEARXNG_VALKEY_URL: redis://dragonfly-searxng.system.cluster.local:6379
+              SEARXNG_VALKEY_URL: redis://dragonfly-searxng.system.svc.cluster.local:6379
               UWSGI_THREADS:
                 valueFrom:
                   resourceFieldRef:
