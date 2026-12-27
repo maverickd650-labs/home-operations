@@ -24,7 +24,7 @@ spec:
       default: [kubepage]
     externalSecrets:
       homepage:
-        refreshInterval: 6h
+        refreshInterval: 1h
         secretStoreRef:
           kind: ClusterSecretStore
           name: infisical-self
