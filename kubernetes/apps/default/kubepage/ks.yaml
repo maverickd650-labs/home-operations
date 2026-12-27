@@ -49,11 +49,11 @@ spec:
   interval: 1h
   ref:
     tag: latest
-  url: oci://ghcr.io/maverickd650-labs/homepage-config
+  url: oci://ghcr.io/maverickd650-labs/cluster-config
   secretRef:
     name: ghcr-auth
   verify:
     provider: cosign
     matchOIDCIdentity:
       - issuer: "^https://token.actions.githubusercontent.com$"
-        subject: "^https://github.com/maverickd650-labs/homepage-config.*$"
+        subject: "^https://github.com/maverickd650-labs/cluster-config.*$"
