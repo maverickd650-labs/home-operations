@@ -31,9 +31,28 @@ spec:
     labels:
       app.kubernetes.io/name: rss2discord
   interval: 1h
+  path: ./rss2discord
   prune: true
   sourceRef:
     kind: OCIRepository
     name: rss2discord-config
   targetNamespace: default
   wait: false
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.toolkit.fluxcd.io/ocirepository_v1.json
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: rss2discord-config
+spec:
+  interval: 1h
+  ref:
+    tag: latest
+  url: oci://ghcr.io/maverickd650-labs/cluster-config
+  secretRef:
+    name: ghcr-auth
+  verify:
+    provider: cosign
+    matchOIDCIdentity:
+      - issuer: "^https://token.actions.githubusercontent.com$"
+        subject: "^https://github.com/maverickd650-labs/cluster-config.*$"
