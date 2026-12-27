@@ -39,7 +39,7 @@ spec:
       main:
         enabled: true
         hostnames:
-          - "homepage.${ SECRET_DOMAIN }"
+          - "homepage.${SECRET_DOMAIN}"
         parentRefs:
           - name: internal
             namespace: network
