@@ -39,7 +39,7 @@ spec:
       main:
         enabled: true
         hostnames:
-          - "homepage.${SECRET_DOMAIN}"
+          - "home.${SECRET_DOMAIN}"
         parentRefs:
           - name: envoy-internal
             namespace: network
