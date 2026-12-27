@@ -38,7 +38,8 @@ spec:
     route:
       main:
         enabled: true
-        hostnames: [homepage.$, { SECRET_DOMAIN }]
+        hostnames:
+          - "homepage.${ SECRET_DOMAIN }"
         parentRefs:
           - name: internal
             namespace: network
