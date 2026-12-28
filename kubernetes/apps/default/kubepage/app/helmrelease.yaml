@@ -11,7 +11,7 @@ spec:
     spec:
       url: oci://ghcr.io/maverickd650-labs/charts/kubepage
       ref:
-        tag: 0.3.0
+        tag: 0.4.0
       verify:
         provider: cosign
         matchOIDCIdentity:
