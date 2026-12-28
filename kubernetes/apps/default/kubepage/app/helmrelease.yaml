@@ -22,6 +22,7 @@ spec:
   values:
     readableSecrets:
       default: [kubepage]
+    listExternalSecrets: true
     externalSecrets:
       homepage:
         refreshInterval: 1h
